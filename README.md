@@ -15,7 +15,7 @@ Mirkorio Data + turns one business question and one spreadsheet into a reviewed,
 ## Guides
 
 - [Architecture and build process](docs/ARCHITECTURE.md)
-- [Screenshot-based user guide](docs/USER_GUIDE.md), with a [synthetic sales CSV](docs/sample-data/synthetic-sales.csv) to follow along.
+- [Screenshot-based user guide](docs/USER_GUIDE.md), illustrated with the provided 5,000-row workbook; the optional [synthetic sales CSV](docs/sample-data/synthetic-sales.csv) is a safe practice file.
 
 ## Important privacy note
 

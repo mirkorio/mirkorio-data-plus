@@ -1,41 +1,54 @@
 # Mirkorio Data + user guide
 
-Mirkorio Data + turns a spreadsheet and a business question into computed measures, charts, and optional AI-assisted observations. This guide uses the fictional [synthetic sales CSV](sample-data/synthetic-sales.csv).
+This walkthrough showcases the app with the provided Bicol Computer Parts Company workbook. The screenshots display aggregated results and detected field names only; they do not show worksheet rows or customer IDs. The workbook itself is not included in this repository. For a safe practice file, use the optional [synthetic sales CSV](sample-data/synthetic-sales.csv).
 
-> **Privacy:** The hosted app is public and temporarily keeps uploaded data in service memory. Use only data you are permitted to share; never upload personal, confidential, regulated, or otherwise sensitive information.
+> **Privacy:** The hosted app is public and temporarily keeps uploaded data in service memory. Upload only data you are permitted to share; never upload personal, confidential, regulated, or otherwise sensitive information. If Gemini is configured, it receives the business question and bounded computed summaries, which may include category labels, but not full spreadsheet rows.
 
-## 1. Start an analysis
+## 1. Describe the question and choose a workbook
 
-![The start screen with a business question and spreadsheet upload controls](screenshots/01-start-analysis.png)
+![Dataset setup with a business question and spreadsheet upload control](screenshots/01-start-analysis.png)
 
-1. Enter a specific question, for example: **Which region and product are driving revenue and profit?**
+1. Enter a specific question. The example asks which product categories and branches contribute most to sales and profit, and how results trend over time.
 2. Choose a `.csv` or `.xlsx` file, or drop it into the upload area. XLSX uploads analyze the first worksheet.
 3. Select **Review dataset**.
 
-Uploads are limited to 100 MB, 50,000 rows, and 100 columns. Use the linked sample CSV to follow this guide without using real data.
+Uploads are limited to 100 MB, 50,000 rows, and 100 columns.
 
-## 2. Review data quality and optional cleaning
+## 2. Review data quality before analysis
 
-![Dataset review with detected fields, quality information, and cleaning suggestions](screenshots/02-review-dataset.png)
+![Data quality review for the 5,000-row workbook](screenshots/02-review-dataset.png)
 
-Check the quality score, row and column counts, duplicate/missing-value details, and detected field types. Expand the worksheet viewer if you want to inspect rows.
+Review the detected row and column counts, duplicate and missing-value totals, potential outlier count, and inferred field types. For this workbook, the app detected 5,000 rows, 17 columns, no duplicate rows, no missing values, and 1,991 potential outlier cells. Potential outliers are review flags, not automatic errors.
 
-The app may suggest removing exact duplicate rows, filling missing values, or dropping an entirely empty column. Select only the changes you want, then choose **Run analysis**. These changes apply to the service's working copy; the uploaded file itself is not modified.
+The workbook is marked ready to analyze as-is, with no cleaning suggestions. If another dataset has suggested cleaning actions, select only the changes you want; they apply to the service's working copy and do not modify the uploaded file.
 
-## 3. Explore the results
+## 3. Read the dashboard summary and measures
 
-![Results dashboard with computed measures, charts, and analysis controls](screenshots/03-results-dashboard.png)
+![Dashboard with filters, computed KPIs, measures, and report download](screenshots/03-results-dashboard.png)
 
-The dashboard includes computed summary cards, measures, charts, and any available insights. You can:
+The dashboard summarizes the uploaded data with computed KPIs and measures. In this example, it analyzes 5,000 records, finds six numeric measures and five date trends, and reports total Sales Amount of 100,397,500 and Profit of 17,332,100. Use the **Filters** panel to narrow results by date or category, then apply or clear the selections.
 
-- Use **Filters** to narrow results by supported dates or categories, then apply the filters to recalculate the dashboard.
-- Review chart and calculation details; dashboard tiles can be rearranged and resized.
-- Use the worksheet viewer to inspect the analyzed data a page at a time.
-- Read Gemini-generated insights or ask a follow-up question when AI is configured.
-- Choose **Download report** to save a PDF snapshot of the active filters and visible report visuals.
-- Choose **New analysis** to clear the current session and begin again.
+The dashboard also includes calculation explanations, an adjustable chart palette, and **Download report**. The PDF reflects the current filters and visible report visuals. The worksheet viewer is paginated; open it only when you need to inspect source rows.
 
-AI is optional. If Gemini is not configured or is temporarily unavailable, computed measures and charts remain available; the AI sections show an error that can be retried.
+## 4. Compare trends and category breakdowns
+
+![Computed sales by product category with chart controls and dashboard filters](screenshots/04-visual-analysis.png)
+
+Charts are computed from the uploaded workbook, not illustrative sample data. This sales breakdown shows GPU as the largest product-category total. Use each chart's visual-type, color, visibility, and layout controls to tailor the dashboard; the left-side filters can update the results for a selected period or branch.
+
+## 5. Review AI-assisted insights
+
+![Executive summary and evidence-led observations, opportunities, risks, and recommendations](screenshots/05-ai-insights.png)
+
+When Gemini is configured, the app can summarize computed evidence as observations, opportunities, risks, and recommended next steps. In this example, it calls out GPU sales and profit, customer-type and branch contributions, and outlier flags. Treat AI text as guidance: verify recommendations against the computed values and your business context.
+
+AI is optional. If Gemini is unavailable, computed measures and charts remain available; the AI section reports the error and can be retried.
+
+## 6. Ask a follow-up question
+
+![Follow-up question controls scoped to the analyzed workbook](screenshots/06-follow-up.png)
+
+Use the suggested prompts or ask about a measure, time trend, or segment shown in the analysis. Responses use the analysis and computed aggregates rather than raw spreadsheet rows. Active dashboard filters are reflected in the follow-up scope.
 
 ## Run locally
 
