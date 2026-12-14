@@ -1,0 +1,10 @@
+date,region,product,units,revenue,profit
+2026-01-05,North,Tea,120,2400,480
+2026-01-17,South,Coffee,80,3200,960
+2026-02-02,North,Coffee,95,3800,1140
+2026-02-19,South,Tea,110,2200,440
+2026-03-03,East,Coffee,100,4000,1200
+2026-03-14,North,Tea,130,2600,520
+2026-03-20,South,Coffee,85,3400,1020
+2026-03-20,South,Coffee,85,3400,1020
+2026-03-25,East,Tea,90,1800,
