@@ -7,8 +7,8 @@ Mirkorio Data + turns one business question and one spreadsheet into a reviewed,
 - Public hosted app with no login, account, database, or analysis history.
 - CSV and XLSX uploads (maximum 100 MB, 50,000 rows, 100 columns; XLSX analysis uses the first worksheet).
 - Dataset profiling, data quality score, a paginated full view of the analyzed worksheet, and user-approved duplicate/missing-value cleaning.
-- A Power BI-inspired results dashboard with date/category filters, selectable chart presentations, resizable/reorderable tiles, business-aware metrics, date trends, grouped findings, Gemini insights/chat, and professional PDF snapshots.
-- Persistent System/Light/Dark themes with accent choices, month-name date labels, calculation explanations/formulas, and a paginated worksheet viewer on the results dashboard.
+- A Power BI-inspired results dashboard with date/category filters, selectable visible measures and charts, selectable chart presentations, resizable/reorderable tiles, business-aware metrics, date trends, grouped findings, Gemini insights/chat, and professional PDF snapshots.
+- Persistent System/Light/Dark themes with accent choices in the header Settings menu, month-name date labels, calculation explanations/formulas, and a paginated worksheet viewer on the results dashboard.
 - PDF snapshots include the active dashboard filters and visible dashboard visuals; chart values are printed beside the visual or in a readable table, and all report calculations are recomputed server-side.
 - Uploads and analysis sessions are held in the analytics service's memory and expire after 60 minutes of inactivity. Restarting the service clears them. Deploy a single analytics-service replica because sessions are in-process.
 

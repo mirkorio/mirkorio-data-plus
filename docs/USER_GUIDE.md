@@ -26,9 +26,9 @@ The workbook is marked ready to analyze as-is, with no cleaning suggestions. If 
 
 ![Dashboard with filters, computed KPIs, measures, and report download](screenshots/03-results-dashboard.png)
 
-The dashboard summarizes the uploaded data with computed KPIs and measures. In this example, it analyzes 5,000 records, finds six numeric measures and five date trends, and reports total Sales Amount of 100,397,500 and Profit of 17,332,100. Use the **Filters** panel to narrow results by date or category, then apply or clear the selections.
+The dashboard summarizes the uploaded data with computed KPIs and measures. In this example, it analyzes 5,000 records, finds six numeric measures and five date trends, and reports total Sales Amount of 100,397,500 and Profit of 17,332,100. Use **More measures** to choose which measure cards to show; hide choices apply for the current dashboard session. Use the **Filters** panel to narrow results by date or category, then apply or clear the selections.
 
-The dashboard also includes calculation explanations, an adjustable chart palette, and **Download report**. The PDF reflects the current filters and visible report visuals. The worksheet viewer is paginated; open it only when you need to inspect source rows.
+The dashboard also includes calculation explanations, an adjustable chart palette, and **Download report**. Open **Settings** in the header to change the theme mode or accent color; these preferences are saved in the browser. The PDF reflects the current filters and visible report visuals. The worksheet viewer is paginated; open it only when you need to inspect source rows.
 
 ## 4. Compare trends and category breakdowns
 

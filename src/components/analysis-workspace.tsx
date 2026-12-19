@@ -423,6 +423,7 @@ function ResultsDashboard({
   const filterPanelToggleRef = useRef<HTMLButtonElement>(null);
   const [displayTypes, setDisplayTypes] = useState<Record<string, ChartDisplayType>>({});
   const [hiddenChartIds, setHiddenChartIds] = useState<string[]>([]);
+  const [hiddenMeasureNames, setHiddenMeasureNames] = useState<string[]>([]);
   const [chartOrder, setChartOrder] = useState<string[]>(analysis.charts.map((chart) => chart.id));
   const [wideChartIds, setWideChartIds] = useState<string[]>(analysis.charts
     .filter((chart) => chart.type === "line").map((chart) => chart.id));
@@ -431,6 +432,7 @@ function ResultsDashboard({
     typeof window === "undefined" ? fallbackThemePalette : readThemeChartPalette());
   const [chartColorSettings, setChartColorSettings] = useState<Record<string, ChartColorSettings>>({});
   const metrics = Object.entries(displayAnalysis.numeric_summary);
+  const visibleMetrics = metrics.filter(([name]) => !hiddenMeasureNames.includes(name));
   const activeFilterCount = Object.values(activeFilters.date_ranges).filter(({ start, end }) => start || end).length
     + Object.values(activeFilters.categories).filter((values) => values.length > 0).length;
   const appliedFilterChips = getAppliedFilterChips(activeFilters);
@@ -567,6 +569,12 @@ function ResultsDashboard({
     setHiddenChartIds((current) => visible
       ? current.filter((id) => id !== chartId)
       : current.includes(chartId) ? current : [...current, chartId]);
+  }
+
+  function toggleMeasureVisibility(name: string, visible: boolean) {
+    setHiddenMeasureNames((current) => visible
+      ? current.filter((hiddenName) => hiddenName !== name)
+      : current.includes(name) ? current : [...current, name]);
   }
 
   function resetChartColorSettings(chartId: string) {
@@ -720,14 +728,31 @@ function ResultsDashboard({
         formula="COUNT(valid (date column, measure) time series)" />
     </section>
     <section className="dashboard-section" aria-labelledby="measures-title">
-      <div className="section-heading"><div><p className="eyebrow">COMPUTED FROM YOUR DATA</p><h2 id="measures-title">Key measures</h2></div></div>
-      {metrics.length > 0 ? <div className="measure-grid">{metrics.map(([name, stats]) =>
-        <article className="measure-card" key={name}><span className="measure-name">{formatColumnLabel(name)}</span><strong>{formatMetricValue(name, stats.aggregate_value)}</strong>
+      <div className="section-heading measure-section-heading"><div><p className="eyebrow">COMPUTED FROM YOUR DATA</p><h2 id="measures-title">Key measures</h2></div>
+        {metrics.length > 0 && <details className="measure-manager">
+          <summary>More measures ({visibleMetrics.length} of {metrics.length} shown)</summary>
+          <div className="measure-manager-list">{metrics.map(([name]) => <label key={name}>
+            <input type="checkbox" checked={!hiddenMeasureNames.includes(name)}
+              onChange={(event) => toggleMeasureVisibility(name, event.target.checked)} />
+            <span>{formatColumnLabel(name)}</span>
+          </label>)}</div>
+        </details>}
+      </div>
+      {visibleMetrics.length > 0 ? <div className="measure-grid">{visibleMetrics.map(([name, stats]) =>
+        <article className="measure-card" key={name}><div className="measure-card-heading">
+          <span className="measure-name">{formatColumnLabel(name)}</span>
+          <button className="button button-quiet measure-hide-button" type="button"
+            aria-label={`Hide ${formatColumnLabel(name)} measure`} onClick={() => toggleMeasureVisibility(name, false)}>Hide</button>
+        </div><strong>{formatMetricValue(name, stats.aggregate_value)}</strong>
           <span className="measure-method">{stats.aggregation === "sum" ? "Total" : "Average"} - {formatNumber(stats.count)} values
             <CalculationHelp explanation="Computed from non-missing values in the current dashboard view." formula={`${stats.aggregation.toUpperCase()}(${name})`} /></span>
           <div className="measure-detail"><span>Median <strong>{formatMetricValue(name, stats.median)}</strong></span>
             <span>Range <strong>{formatMetricValue(name, stats.minimum)} to {formatMetricValue(name, stats.maximum)}</strong></span></div>
-        </article>)}</div> : <EmptyState title="No numeric measures found" description="This dataset did not contain numeric fields to summarize." />}
+        </article>)}</div> : metrics.length > 0
+        ? <div className="measure-empty-state"><EmptyState title="All measures are hidden" description="Choose measures above or show all to bring these cards back." />
+          <button className="button button-secondary" type="button" onClick={() => setHiddenMeasureNames([])}>Show all measures</button>
+        </div>
+        : <EmptyState title="No numeric measures found" description="This dataset did not contain numeric fields to summarize." />}
     </section>
     <section className="dashboard-section" aria-labelledby="visuals-title">
       <div className="section-heading"><div><p className="eyebrow">TRENDS &amp; BREAKDOWNS</p><h2 id="visuals-title">Visual analysis</h2>
